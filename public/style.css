@@ -117,3 +117,79 @@
 .stress-link-card p{color:#dbe8e5;margin:8px 0}
 .stress-link-card .eyebrow{color:#e0b775}
 @media(max-width:760px){.overview-grid.five-objectives{grid-template-columns:1fr}.stress-presets{grid-template-columns:repeat(2,minmax(0,1fr))}.stress-controls{grid-template-columns:1fr}.stress-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.stress-tile{padding:12px}.stress-link-card{grid-template-columns:1fr}.stress-group{padding:14px}.stress-container{padding-block:28px 48px}}
+/* Readability and contrast: define foreground colors for each surface.
+   In particular, light callouts must never inherit dark-section text. */
+:root {
+  color-scheme: light;
+  --muted: #435465;
+  --teal: #21665e;
+  --gold-dark: #754b16;
+}
+html { scroll-padding-top: 96px; }
+.stress-container section { scroll-margin-top: 0; }
+body { font-size: 16px; line-height: 1.7; }
+.callout {
+  background: #eaf2f1;
+  color: var(--ink);
+  line-height: 1.65;
+}
+.callout b, .callout strong { color: var(--ink); }
+.callout a, .section-dark .callout a { color: var(--teal); }
+.section-dark .callout p { color: var(--ink); }
+.section-dark .callout .eyebrow { color: var(--teal); }
+.section-dark .inline-link { color: #a8ddd1; }
+.hero-desc, .section-heading.light p { color: #c3d2da; }
+.author span, .art-caption { color: #c0d2da; }
+.road-trigger { color: #c0ddd9; }
+.footer-inner p { color: #c0d0d8; }
+.cycle-card .note { color: #c7d9dd; }
+.stress-controls .range-field small { color: var(--muted); }
+.stress-legend { color: var(--muted); }
+.stress-legend span:first-child { color: var(--teal); }
+.stress-status .button-outline { background: #fff; color: #17394a; border-color: #6a8188; }
+.stress-status .button-outline:hover { background: #eaf2f1; color: #17394a; border-color: #41636c; }
+.stats a, .inline-link, .policy-body a, .text-button { font-size: 15px; }
+.eyebrow, .step-kicker, .mini-label, .road-label { font-size: 13px; letter-spacing: 1.2px; }
+.author span, .art-caption, .road-trigger, .source-list span, .source-list small,
+.detail-sources, .work-compare small, .chart-caption, .stress-tile span,
+.stress-legend, .stress-controls .range-field small { font-size: 14px; }
+.results-table th, .model-table thead th, .detail-table td, .detail-table th { font-size: 15px; line-height: 1.5; }
+.range-field label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.range-field output {
+  color: var(--teal);
+  font-size: 16px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.lab-control .range-field output { font-size: 17px; }
+.table-wrap { max-width: 100%; overflow-x: auto; }
+.stress-chart-wrap svg text, .mini-chart svg text {
+  fill: #344b5f;
+  font-size: 14px;
+  font-weight: 600;
+}
+/* Avoid tiny text on narrow phones, without changing the editorial layout. */
+@media (max-width: 760px) {
+  html { scroll-padding-top: 84px; }
+  .principle-inner small, .stats p, .policy-intro p { font-size: 14px; }
+  .principle-inner strong { font-size: 15px; }
+  .policy-body, .roadmap-grid p, .overview-grid p, .scenario-list p { font-size: 16px; }
+  .lab-tabs button, .document-toc a { font-size: 15px; line-height: 1.4; }
+  .stats a { font-size: 14px; }
+  .range-field label { font-size: 15px; }
+  .range-field output, .lab-control .range-field output { font-size: 16px; }
+  .stress-chart-wrap svg text, .mini-chart svg text { font-size: 15px; }
+}
+@media (max-width: 370px) {
+  .principle-inner small { font-size: 13px; }
+  .principle-inner strong { font-size: 14px; }
+  .lab-tabs button, .document-toc a { font-size: 14px; }
+}
