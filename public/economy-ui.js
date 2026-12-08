@@ -6,6 +6,7 @@ const money=n=>(n<0?"−":"")+"$"+fmt(Math.abs(n),0);
 const signed=n=>(n>0?"+":"")+money(n);
 const billions=n=>(n<0?"−":"")+"$"+fmt(Math.abs(n),1)+"B";
 const signedB=n=>(n>0?"+":"")+billions(n);
+const readableB=n=>Math.abs(n)>=1000?(n<0?"−":"")+"$"+fmt(Math.abs(n)/1000,2)+" trillion":(n<0?"−":"")+"$"+fmt(Math.abs(n),1)+" billion";
 const pct=n=>fmt(n)+"%";
 function renderChart(r){
   const svg=$("stress-chart"),w=520,h=220,left=50,top=16,right=12,bottom=28;
@@ -34,7 +35,7 @@ function update(){
   const capacityDelta=(r.capacityIndex-1)*100;
   const change=Math.abs(capacityDelta)<.05?"Potential output is roughly unchanged":`Potential output ${capacityDelta>0?"rises":"falls"} by ${pct(Math.abs(capacityDelta))}`;
   const household=r.afterResidual<0?`this example family is short ${money(-r.afterResidual)} each month`:`this example family has ${money(r.afterResidual)} left each month`;
-  const budget=r.annualImpact<0?`the annual federal budget worsens by ${billions(-r.annualImpact)}`:r.annualImpact>0?`the annual federal balance improves by ${billions(r.annualImpact)}`:"the annual federal balance is unchanged";
+  const budget=r.annualImpact<0?`the annual federal budget worsens by ${readableB(-r.annualImpact)}`:r.annualImpact>0?`the annual federal balance improves by ${readableB(r.annualImpact)}`:"the annual federal balance is unchanged";
   $("stress-summary").textContent=`${change}. In this scenario, ${household} after essentials (versus ${money(r.beforeResidual)} before), and ${budget} while the shock lasts.`;
   renderChart(r);
 }
@@ -49,7 +50,7 @@ function loadPreset(name){
     displacement:"A broad decline in paid work and wages leaves many households under pressure, even if productive capacity improves.",
     crash:"A slowdown in the economy combines with a market decline, lower profits and job losses.",
     supply:"Even if technology improves, rising costs for necessities such as power and housing squeeze family budgets.",
-    acceleration:"Rapid productivity gains and falling prices for some essentials illustrate a more favorable path, not a promise."
+    acceleration:"Rapid productivity gains make some essentials cheaper, but major job and wage losses can still leave households and public finances worse off. Abundance does not guarantee that families can afford it."
   };
   $("scenario-description").textContent=descriptions[name]||"Explore the selected set of hypothetical assumptions.";
   update();
