@@ -79,3 +79,41 @@
  .detail-table{min-width:530px}
  .trigger-box{padding:20px}
 }
+
+/* Version 3.0: unified scenario lab and compact public objectives */
+.overview-grid.five-objectives{grid-template-columns:repeat(3,minmax(0,1fr))}
+.overview-grid.five-objectives article:nth-last-child(-n+2){background:#f5f7f5}
+.stress-container{padding-block:44px 70px;max-width:1000px}
+.stress-container h2{font-size:clamp(29px,4vw,46px);margin:8px 0 17px}
+.stress-container section{scroll-margin-top:100px}
+.stress-stage{padding-top:38px;margin-top:36px;border-top:1px solid var(--border)}
+.stress-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0}
+.stress-presets button{appearance:none;cursor:pointer;border:1px solid #aebaba;background:#fff;color:#162c3b;font:inherit;font-weight:650;border-radius:8px;padding:13px 9px;text-align:left;line-height:1.35}
+.stress-presets button[aria-pressed="true"]{background:#17394a;border-color:#17394a;color:#fff}
+.stress-presets button:focus-visible,.stress-group summary:focus-visible{outline:3px solid #b88132;outline-offset:3px}
+.stress-status{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.stress-status .button-outline{color:#17394a;border-color:#6a8188}
+.stress-summary{background:#ecf4f1;color:#17433d;border-left:4px solid #28756d;padding:16px 20px;font-weight:650;border-radius:5px}
+.stress-group{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.stress-group summary{cursor:pointer;list-style-position:inside;color:#16354a}
+.stress-group summary h3{display:inline;font-size:23px;font-family:inherit}
+.stress-group p{margin:12px 0 18px}
+.stress-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px}
+.stress-controls .range-field{min-width:0;padding:8px 0}
+.stress-controls .range-field label{gap:10px}
+.stress-controls .range-field small{display:block;color:#62717c}
+.stress-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:17px 0}
+.stress-tile{border:1px solid var(--border);border-radius:9px;background:#edf4f0;padding:14px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.stress-tile span{font-size:13px;color:#3d5360;line-height:1.35}
+.stress-tile strong{font-weight:700;font-size:clamp(19px,3vw,28px);line-height:1.2;color:#1a534a;overflow-wrap:anywhere}
+.stress-tile.negative{background:#f9eae6}
+.stress-tile.negative strong{color:#a33626}
+.stress-chart-wrap{border:1px solid var(--border);padding:14px;border-radius:8px;margin:20px 0;background:white}
+.stress-chart-wrap svg{display:block;width:100%;max-height:310px}
+.stress-legend{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;font-size:13px;color:#536779}
+.stress-legend span:first-child{color:#28756d;font-weight:700}
+.stress-link-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;background:#17394a;color:white;border-radius:10px;padding:24px;margin:20px 0}
+.stress-link-card h3{font-size:28px;color:white;margin:4px 0}
+.stress-link-card p{color:#dbe8e5;margin:8px 0}
+.stress-link-card .eyebrow{color:#e0b775}
+@media(max-width:760px){.overview-grid.five-objectives{grid-template-columns:1fr}.stress-presets{grid-template-columns:repeat(2,minmax(0,1fr))}.stress-controls{grid-template-columns:1fr}.stress-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.stress-tile{padding:12px}.stress-link-card{grid-template-columns:1fr}.stress-group{padding:14px}.stress-container{padding-block:28px 48px}}

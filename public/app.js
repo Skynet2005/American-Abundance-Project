@@ -55,23 +55,23 @@ function fund(){
   plot("fund-chart",r.history,compactB);
 }
 function income(){
-  const r=M.income({earned:val("earned"),max:val("floor-max"),taper:val("floor-taper"),tax:val("floor-tax"),other:val("floor-other"),otherTaper:val("floor-other-taper")});
-  text("income-earned",money(val("earned")));text("floor-tax-due","−"+money(r.taxes));text("income-payment",money(r.payment));text("floor-other-left",money(r.remaining));text("income-total",money(r.total));
+  const r=M.income({earned:val("earned"),nonlabor:val("floor-nonlabor"),max:val("floor-max"),taper:val("floor-taper"),tax:val("floor-tax"),other:val("floor-other"),otherTaper:val("floor-other-taper")});
+  text("income-earned",money(val("earned")));text("income-nonlabor",money(val("floor-nonlabor")));text("floor-tax-due","−"+money(r.taxes));text("income-payment",money(r.payment));text("floor-other-left",money(r.remaining));text("income-total",money(r.total));
   text("floor-gain",signed(r.gain));text("floor-emtr",pct(r.emtr));text("floor-zero",r.zeroAt===null?"No phaseout":money(r.zeroAt));
 }
 function work(){
   const r=M.work({productivity:val("productivity"),demand:val("work-demand"),wage:val("work-wage"),profit:val("work-gain"),share:val("work-share")});
-  text("workers",num(r.workers));text("hours",num(r.hours));$("worker-bar").style.width=Math.min(100,r.factor*100)+"%";$("hours-bar").style.width=Math.min(100,r.factor*100)+"%";
+  text("workers",num(r.workers));text("hours",num(r.hours));$("worker-bar").style.width=Math.min(100,r.factor*50)+"%";$("hours-bar").style.width=Math.min(100,r.factor*50)+"%";
   text("work-original-pay",money(r.originalPay));text("work-new-pay",money(r.newPay));text("work-keep-rate",money(r.keepRate));text("work-profit",money(r.profitPerWorker));text("work-total",money(r.total));
 }
 function fiscal(){
-  const r=M.fiscal({recipients:val("fiscal-recipients"),monthly:val("fiscal-month"),fund:val("fiscal-fund"),other:val("fiscal-other"),offset:val("fiscal-revenue"),baseline:val("fiscal-deficit"),growth:val("fiscal-growth"),years:val("fiscal-years")});
+  const r=M.fiscal({recipients:val("fiscal-recipients"),monthly:val("fiscal-month"),fund:val("fiscal-fund"),other:val("fiscal-other"),offset:val("fiscal-revenue"),primary:val("fiscal-primary"),interest:val("fiscal-interest"),growth:val("fiscal-growth"),years:val("fiscal-years")});
   text("fiscal-transfer",compactB(r.transfer));text("fiscal-cost",compactB(r.cost));text("fiscal-offset",compactB(val("fiscal-revenue")));text("fiscal-net",compactB(r.net));text("fiscal-new-deficit",compactB(r.deficit));
   text("fiscal-debt-ratio",pct(r.ratio));text("fiscal-base-ratio",pct(r.baseRatio));text("fiscal-end-debt",compactB(r.endDebt));
   text("fiscal-warning",r.net>0?"New commitments exceed entered recurring funding.":r.net<0?"Entered recurring offsets exceed new costs.":"Entered recurring funding matches new costs.");
 }
 function youth(){
-  const r=M.youth({seed:val("youth-seed"),monthly:val("youth-month"),years:val("youth-years"),nominal:val("youth-return"),inflation:val("youth-inflation")});
+  const r=M.youth({seed:val("youth-seed"),monthly:val("youth-month"),years:val("youth-years"),nominal:val("youth-return"),inflation:val("youth-inflation"),fees:val("youth-fees"),shock:val("youth-shock")});
   text("youth-in",money(r.invested));text("youth-real",signedPct(r.rate*100));text("youth-balance",money(r.balance));text("youth-gain",signed(r.gain));plot("youth-chart",r.history,money);
 }
 function employment(){

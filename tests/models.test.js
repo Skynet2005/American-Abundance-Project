@@ -27,9 +27,9 @@ test('work sharing, demand and profit gain',()=>{
  const s=M.work({productivity:0,demand:100,wage:30,profit:0,share:0});close(s.workers,200);close(s.hours,80);
 });
 test('gross funding and debt arithmetic',()=>{
- const r=M.fiscal({recipients:260,monthly:1000,fund:0,other:0,offset:0,baseline:2000,growth:0,years:1});
+ const r=M.fiscal({recipients:260,monthly:1000,fund:0,other:0,offset:0,primary:6.25,interest:0,growth:0,years:1});
  assert.equal(r.transfer,3120);assert.equal(r.deficit,5120);assert.equal(r.endDebt,37120);close(r.ratio,116);
- const z=M.fiscal({recipients:20,monthly:500,fund:50,other:30,offset:200,baseline:2000,growth:4,years:10});
+ const z=M.fiscal({recipients:20,monthly:500,fund:50,other:30,offset:200,primary:2.6,interest:4,growth:4,years:10});
  assert.equal(z.cost,200);assert.equal(z.net,0);close(z.ratio,z.baseRatio);
 });
 test('youth savings with zero real rate',()=>{
@@ -46,3 +46,7 @@ test('all model outputs stay finite for extremes',()=>{
  const y=M.youth({seed:0,monthly:500,years:30,nominal:0,inflation:8});
  assert.ok(y.balance<y.invested&&y.balance>0);
 });
+
+test('primary deficit and interest/growth dynamics',()=>{const r=M.fiscal({recipients:0,monthly:0,fund:0,other:0,offset:0,primary:2.6,interest:5,growth:2,years:10});close(r.ratio,163.3515606725994);close(r.ratio,r.baseRatio);});
+test('realized nonlabor income is counted for taxes and phaseouts',()=>{const r=M.income({earned:16000,nonlabor:8000,max:12000,taper:50,tax:15,other:8000,otherTaper:20});assert.equal(r.payment,0);assert.equal(r.taxes,3600);assert.equal(r.remaining,3200);});
+test('youth asset stress and fees lower the ending balance',()=>{const args={seed:1000,monthly:100,years:18,nominal:7,inflation:2};assert.ok(M.youth({...args,fees:1,shock:30}).balance<M.youth(args).balance);});

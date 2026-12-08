@@ -1,32 +1,25 @@
 # The American Abundance Project
 
-An independent policy proposal by Brent A. Wardrip for an AI-driven economy.
+An independent personal policy proposal by Brent A. Wardrip for a changing economy. Not enacted legislation, an official score, or a forecast.
 
-## Version 2.0
+## Version 3.0 (December 8, 2026)
 
-- Thirteen public-facing reforms, with a separate detailed legislative framework (`public/policy.html`).
-- Seven private, dependency-free interactive economic models: family budget, prosperity fund, income floor, work sharing, federal budget, youth ownership and labor transition.
-- Fiscal rules, measurable (proposed) triggers, conditional transition scenarios, constitutional guardrails, evidence and revision history.
-- Responsive, accessible static pages. No databases, credentials, API keys or tracking are required.
+- Five accessible public objectives and all thirteen expanded policy pillars.
+- Detailed policy architecture: economic flows, fiscal and tax-base guardrails, two-speed activation and level-based recovery, six futures, implementation tracks, risk register, distributional scorecard, source links and revision history.
+- Integrated economic stress lab (`public/economy.html`): six editable presets linking labor, production-capacity proxy, household income, independently modeled essential costs, liquidity, investment shock, tax-base receipts, support expenditures and 10–30-year debt dynamics. Explicit hypothetical assumptions, not an equilibrium model.
+- Seven focused models retained; fiscal model now compounds debt and separates primary deficits from interest, income floor includes realized nonlabor income, youth accounts model fees and a market shock.
+- Private, dependency-free static pages, responsive layout, no servers, credentials, API keys or tracking.
 
-## Preview locally
-
-From the repository root:
+## Preview and test
 
 ```sh
 python3 -m http.server 8000 --directory public
+# In another terminal:
+node --test tests/*.test.js
 ```
 
-Open http://localhost:8000. All simulator calculations run in the browser. Visit `/policy.html` for implementation detail.
-
-## Test arithmetic
-
-```sh
-node --test tests/models.test.js
-```
+Open http://localhost:8000; detailed policy at /policy.html and integrated lab at /economy.html. All calculations happen in the browser.
 
 ## Deployment
 
-Vercel serves `public/` and is connected to the production branch (`main`). Push changes to that branch to trigger a production deployment.
-
-The policy proposals, triggers and simulators are illustrative, not existing government programs, budget scores, individualized advice or forecasts.
+Vercel serves public/ and deploys from the connected production branch (main). Preserve existing URL and share metadata.

@@ -32,10 +32,10 @@
     const target=balance*payout/100;
     return {balance,invested,paid,rate,potential,target,eligible,history,needed:payout>0?3.12/(payout/100):null};
   }
-  function income({earned,max,taper,tax,other,otherTaper}){
+  function income({earned,nonlabor=0,max,taper,tax,other,otherTaper}){
     function resources(e){
-      const taxes=e*tax/100, payment=Math.max(0,max-e*taper/100), remaining=Math.max(0,other-e*otherTaper/100);
-      return {taxes,payment,remaining,total:e-taxes+payment+remaining};
+      const assess=e+nonlabor, taxes=assess*tax/100, payment=Math.max(0,max-assess*taper/100), remaining=Math.max(0,other-assess*otherTaper/100);
+      return {taxes,payment,remaining,total:assess-taxes+payment+remaining};
     }
     const now=resources(earned), next=resources(earned+1000), gain=next.total-now.total;
     return {...now,gain,emtr:(1-gain/1000)*100,zeroAt:taper>0?max/(taper/100):null};
@@ -45,16 +45,23 @@
     const profitPerWorker=profit*share/100/100;
     return {factor,workers,hours,originalPay,newPay,keepRate:originalPay/hours,profitPerWorker,total:newPay+profitPerWorker/52};
   }
-  function fiscal({recipients,monthly,fund,other,offset,baseline,growth,years}){
-    // Billion dollars; initial GDP/debt = 32,000 billion.
-    const transfer=recipients*1e6*monthly*12/1e9, cost=transfer+fund+other, net=cost-offset, deficit=baseline+net;
-    const gdp=32000*(1+growth/100)**years, baseDebt=Math.max(0,32000+baseline*years), endDebt=Math.max(0,32000+deficit*years);
+  function fiscal({recipients,monthly,fund,other,offset,primary,interest,growth,years}){
+    // Billions USD; starting GDP/public debt = 32,000. Primary deficit excludes interest.
+    const transfer=recipients*monthly*12/1000, cost=transfer+fund+other, net=cost-offset;
+    let gdp=32000,baseDebt=32000,endDebt=32000,deficit=0;
+    for(let year=1;year<=years;year++){
+      gdp*=1+growth/100;
+      const prim=gdp*primary/100;
+      if(year===1)deficit=endDebt*interest/100+prim+net;
+      baseDebt=Math.max(0,baseDebt*(1+interest/100)+prim);
+      endDebt=Math.max(0,endDebt*(1+interest/100)+prim+net);
+    }
     return {transfer,cost,net,deficit,endDebt,ratio:endDebt/gdp*100,baseRatio:baseDebt/gdp*100};
   }
-  function youth({seed,monthly,years,nominal,inflation}){
-    const rate=realRate(nominal,inflation), monthlyRate=(1+rate)**(1/12)-1;
+  function youth({seed,monthly,years,nominal,inflation,fees=0,shock=0}){
+    const rate=(1+realRate(nominal,inflation))*(1-fees/100)-1, monthlyRate=(1+rate)**(1/12)-1;
     let balance=seed; const history=[seed];
-    for(let i=1;i<=years*12;i++){balance=balance*(1+monthlyRate)+monthly;if(i%12===0)history.push(balance);}
+    for(let i=1;i<=years*12;i++){balance=balance*(1+monthlyRate)+monthly;if(i===Math.ceil(years*12/2))balance*=1-shock/100;if(i%12===0)history.push(balance);}
     const invested=seed+monthly*12*years;
     return {balance,history,invested,gain:balance-invested,rate};
   }
