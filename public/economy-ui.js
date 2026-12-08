@@ -31,7 +31,11 @@ function update(){
   Object.entries(outputs).forEach(([k,v])=>{$("out-"+k).textContent=v});
   $("out-afterResidual").closest(".stress-tile").classList.toggle("negative",r.afterResidual<0);
   $("out-annualImpact").closest(".stress-tile").classList.toggle("negative",r.annualImpact<0);
-  $("stress-summary").textContent=(r.capacityIndex>1?"Modeled output capacity rises":"Modeled output capacity does not rise")+"; "+(r.afterResidual<r.beforeResidual?"this family's surplus falls":"this family's surplus holds or improves")+"; "+(r.annualImpact<0?"the federal balance deteriorates.":"the federal balance holds or improves.");
+  const capacityDelta=(r.capacityIndex-1)*100;
+  const change=Math.abs(capacityDelta)<.05?"Potential output is roughly unchanged":`Potential output ${capacityDelta>0?"rises":"falls"} by ${pct(Math.abs(capacityDelta))}`;
+  const household=r.afterResidual<0?`this example family is short ${money(-r.afterResidual)} each month`:`this example family has ${money(r.afterResidual)} left each month`;
+  const budget=r.annualImpact<0?`the annual federal budget worsens by ${billions(-r.annualImpact)}`:r.annualImpact>0?`the annual federal balance improves by ${billions(r.annualImpact)}`:"the annual federal balance is unchanged";
+  $("stress-summary").textContent=`${change}. In this scenario, ${household} after essentials (versus ${money(r.beforeResidual)} before), and ${budget} while the shock lasts.`;
   renderChart(r);
 }
 function loadPreset(name){
@@ -39,9 +43,18 @@ function loadPreset(name){
   controls.forEach(c=>{c.value=values[c.dataset.control]});
   document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.preset===name)));
   $("preset-label").textContent=document.querySelector('[data-preset="'+name+'"]').textContent+" · hypothetical assumptions";
+  const descriptions={
+    augmentation:"AI mainly helps employees produce more. Businesses grow and create enough new positions to offset jobs lost.",
+    localized:"Some industries or communities are hit harder than others, even as the national economy continues.",
+    displacement:"A broad decline in paid work and wages leaves many households under pressure, even if productive capacity improves.",
+    crash:"A slowdown in the economy combines with a market decline, lower profits and job losses.",
+    supply:"Even if technology improves, rising costs for necessities such as power and housing squeeze family budgets.",
+    acceleration:"Rapid productivity gains and falling prices for some essentials illustrate a more favorable path, not a promise."
+  };
+  $("scenario-description").textContent=descriptions[name]||"Explore the selected set of hypothetical assumptions.";
   update();
 }
-controls.forEach(c=>c.addEventListener("input",()=>{document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed","false"));$("preset-label").textContent="Custom scenario · hypothetical assumptions";update()}));
+controls.forEach(c=>c.addEventListener("input",()=>{document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed","false"));$("preset-label").textContent="Custom scenario · hypothetical assumptions";$("scenario-description").textContent="You have changed the selected scenario. The results now reflect your assumptions.";update()}));
 document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>loadPreset(b.dataset.preset)));
 $("reset-stress").addEventListener("click",()=>loadPreset("displacement"));
 loadPreset("displacement");
