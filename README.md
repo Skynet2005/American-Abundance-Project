@@ -2,6 +2,10 @@
 
 An independent personal policy proposal by Brent A. Wardrip for a changing economy. Not enacted legislation, an official score, or a forecast.
 
+## Version 3.2 (December 8, 2026)
+
+- Direct reading paths and calculator links, everyday life examples, clearer guardrails and FAQs, and grouped evidence with working deep links. All previous reforms, calculations, and technical sources remain intact.
+
 ## Version 3.1 (December 8, 2026)
 
 - Reader-first presentation, dated BLS employment/inflation and Census AI-adoption context, three-stage family budget example, and plain-language explanation and practical example for every policy pillar.

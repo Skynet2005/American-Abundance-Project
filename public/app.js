@@ -93,9 +93,18 @@ function showTab(id,focus=false){
   tabs.forEach(tab=>{const active=tab.dataset.tab===id;tab.setAttribute("aria-selected",String(active));tab.tabIndex=active?0:-1;$(tab.dataset.tab).hidden=!active;if(active&&focus){tab.focus();tab.scrollIntoView({block:"nearest",inline:"nearest"})}});
 }
 tabs.forEach((tab,index)=>{tab.addEventListener("click",()=>showTab(tab.dataset.tab));tab.addEventListener("keydown",e=>{const key=e.key;if(!["ArrowRight","ArrowLeft","Home","End"].includes(key))return;e.preventDefault();const next=key==="Home"?0:key==="End"?tabs.length-1:(index+(key==="ArrowRight"?1:-1)+tabs.length)%tabs.length;showTab(tabs[next].dataset.tab,true)})});
-function revealHash(){const id=location.hash.slice(1);if(tabs.some(t=>t.dataset.tab===id)){showTab(id);requestAnimationFrame(()=>$(id).scrollIntoView({block:"start",behavior:"auto"}))}}
+function revealTarget(id){
+  const target=$(id);
+  if(!target)return false;
+  let revealed=false;
+  if(tabs.some(t=>t.dataset.tab===id)){showTab(id);revealed=true}
+  const group=target.closest(".source-group");
+  if(group&&!group.open){group.open=true;revealed=true}
+  return revealed;
+}
+function revealHash(){const id=location.hash.slice(1);if(revealTarget(id)){requestAnimationFrame(()=>$(id).scrollIntoView({block:"start",behavior:"auto"}))}}
 window.addEventListener("hashchange",revealHash);revealHash();
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>{const id=a.getAttribute("href").slice(1);if(tabs.some(t=>t.dataset.tab===id))showTab(id);$("navlinks").classList.remove("open");$("menu-button").setAttribute("aria-expanded","false")}));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>{const id=a.getAttribute("href").slice(1);revealTarget(id);$("navlinks").classList.remove("open");$("menu-button").setAttribute("aria-expanded","false")}));
 $("menu-button").addEventListener("click",()=>{const open=$("navlinks").classList.toggle("open");$("menu-button").setAttribute("aria-expanded",String(open))});
 const canonical=document.querySelector('meta[property="og:url"]').content;const shareTitle="The American Abundance Project";const shareText="What kind of world will our children inherit as AI changes work? A practical American framework for prosperity, ownership and freedom.";
 async function copyLink(){try{await navigator.clipboard.writeText(canonical);text("share-feedback","Link copied.");return true}catch{const field=document.createElement("textarea");field.value=canonical;field.setAttribute("readonly","");field.style.position="fixed";field.style.opacity="0";document.body.append(field);field.select();let ok=false;try{ok=document.execCommand("copy")}catch{}field.remove();if(ok){text("share-feedback","Link copied.");return true}text("share-feedback","Copy this address: "+canonical);return false}}
