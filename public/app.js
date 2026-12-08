@@ -57,7 +57,7 @@ function fund(){
 function income(){
   const r=M.income({earned:val("earned"),nonlabor:val("floor-nonlabor"),max:val("floor-max"),taper:val("floor-taper"),tax:val("floor-tax"),other:val("floor-other"),otherTaper:val("floor-other-taper")});
   text("income-earned",money(val("earned")));text("income-nonlabor",money(val("floor-nonlabor")));text("floor-tax-due","−"+money(r.taxes));text("income-payment",money(r.payment));text("floor-other-left",money(r.remaining));text("income-total",money(r.total));
-  text("floor-gain",signed(r.gain));text("floor-emtr",pct(r.emtr));text("floor-zero",r.zeroAt===null?"No phaseout":money(r.zeroAt));
+  text("floor-without",money(r.withoutFloor));text("floor-without-gain",signed(r.withoutFloorGain));text("floor-incentive",r.gain<=0?"Warning: extra earnings do not improve modeled resources.":r.emtr>60?"Warning: more than 60% of the next $1,000 is lost to modeled taxes and benefit reductions.": "The example meets the proposed combined-loss target of 60% or less for this increment.");text("floor-gain",signed(r.gain));text("floor-emtr",pct(r.emtr));text("floor-zero",r.zeroAt===null?"No phaseout":money(r.zeroAt));
 }
 function work(){
   const r=M.work({productivity:val("productivity"),demand:val("work-demand"),wage:val("work-wage"),profit:val("work-gain"),share:val("work-share")});

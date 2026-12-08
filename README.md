@@ -2,6 +2,13 @@
 
 An independent personal policy proposal by Brent A. Wardrip for a changing economy. Not enacted legislation, an official score, or a forecast.
 
+## Version 4.0 (December 8, 2026)
+
+- Four fiscal priorities and explicit conflict rules; five proposed legislative packages mapped to existing programs, agencies, eligibility concepts, pilot limits, timeline and outcomes.
+- Illustrative $3.25B starter ceiling with unit arithmetic and three conditional offset pathways (not a score); tax alternatives, dedicated affordability agenda and falsification criteria.
+- Integrated lab: seven scenarios (six preserved plus an extreme autonomous-output scenario), four household profiles, existing nonlabor cash income, distinct policy savings, same-shock versus new-measures comparison, three debt paths, and nine-cell sensitivity test. Direct arithmetic only; not a current-law microsimulation, production function, equilibrium forecast or CBO/JCT score.
+- All thirteen reforms, seven focused calculators and prior evidence retained. Additional current-law sources and research revisions; plain-language homepage narrative and responsive contrast-conscious presentation.
+
 ## Version 3.2 (December 8, 2026)
 
 - Direct reading paths and calculator links, everyday life examples, clearer guardrails and FAQs, and grouped evidence with working deep links. All previous reforms, calculations, and technical sources remain intact.

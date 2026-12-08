@@ -38,7 +38,7 @@
       return {taxes,payment,remaining,total:assess-taxes+payment+remaining};
     }
     const now=resources(earned), next=resources(earned+1000), gain=next.total-now.total;
-    return {...now,gain,emtr:(1-gain/1000)*100,zeroAt:taper>0?max/(taper/100):null};
+    return {...now,gain,emtr:(1-gain/1000)*100,withoutFloor:now.total-now.payment,withoutFloorGain:gain+now.payment-next.payment,zeroAt:taper>0?max/(taper/100):null};
   }
   function work({productivity,demand,wage,profit,share}) {
     const factor=(1+demand/100)/(1+productivity/100), workers=100*factor,hours=40*factor, originalPay=40*wage,newPay=hours*wage;

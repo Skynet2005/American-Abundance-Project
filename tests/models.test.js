@@ -50,3 +50,7 @@ test('all model outputs stay finite for extremes',()=>{
 test('primary deficit and interest/growth dynamics',()=>{const r=M.fiscal({recipients:0,monthly:0,fund:0,other:0,offset:0,primary:2.6,interest:5,growth:2,years:10});close(r.ratio,163.3515606725994);close(r.ratio,r.baseRatio);});
 test('realized nonlabor income is counted for taxes and phaseouts',()=>{const r=M.income({earned:16000,nonlabor:8000,max:12000,taper:50,tax:15,other:8000,otherTaper:20});assert.equal(r.payment,0);assert.equal(r.taxes,3600);assert.equal(r.remaining,3200);});
 test('youth asset stress and fees lower the ending balance',()=>{const args={seed:1000,monthly:100,years:18,nominal:7,inflation:2};assert.ok(M.youth({...args,fees:1,shock:30}).balance<M.youth(args).balance);});
+test('income floor comparator uses same tax and benefit rules without new supplement',()=>{
+ const r=M.income({earned:16000,nonlabor:0,max:12000,taper:50,tax:15,other:8000,otherTaper:20});
+ assert.equal(r.payment,4000);assert.equal(r.withoutFloor,18400);assert.equal(r.gain,150);assert.equal(r.withoutFloorGain,650);
+});

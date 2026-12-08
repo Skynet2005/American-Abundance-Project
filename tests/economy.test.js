@@ -29,3 +29,31 @@ test('all six presets and no income extremes yield finite outputs, no fake payou
  const r=A.simulate({displaced:160,created:0,hhLoss:100,assets:0,eligible:0,recipients:0});
  assert.equal(r.jobs,0);assert.equal(r.contractBurden,null);assert.equal(r.afterIncome,0);assert.equal(r.capacityIndex,0);
 });
+test('same shock comparator isolates new spending and offsets',()=>{
+ const r=A.simulate({recipients:20,monthly:600,program:20,offset:164});
+ close(r.policyImpact,0);close(r.requiredOffsets,164);close(r.annualImpact,r.shockImpact);close(r.shockDebt.at(-1),r.debt.at(-1));
+ const unfunded=A.simulate({recipients:20,monthly:600,program:20,offset:0});
+ close(unfunded.policyImpact,-164);assert.ok(unfunded.debt.at(-1)>unfunded.shockDebt.at(-1));
+});
+test('independent autonomous output can remain with no paid work',()=>{
+ const r=A.simulate({displaced:160,created:0,autonomous:160});
+ close(r.hoursIndex,0);close(r.laborCapacityIndex,0);close(r.capacityIndex,1.6);close(r.wageAfter,0);
+});
+test('existing cash and new support are separate; savings capped at flexible expenses',()=>{
+ const a={existingCash:2000,hhWage:1000,hhLoss:100,hours:0,wage:0,assets:0,contract:1000,housing:500,health:0,child:0,energy:0,food:0,other:0,housingChange:0,extraHealth:0,eligible:1,recipients:1,monthly:300,policySavings:2000};
+ const r=A.simulate(a);
+ close(r.shockIncome,2000);close(r.shockResidual,500);close(r.policySavings,500);close(r.afterExpenses,1000);close(r.afterResidual,1300);close(r.policyHouseholdGain,800);
+});
+test('sensitivity grid center matches modeled balance and varies independent receipts',()=>{
+ const a={wageTax:20,profitTax:20},r=A.simulate(a),grid=A.sensitivity(a);
+ close(grid[1][1],r.annualImpact);close(grid[0][0],r.annualImpact-300);close(grid[2][2],r.annualImpact+300);
+});
+test('original accelerating abundance example unchanged',()=>{
+ const r=A.simulate(A.presets.acceleration);
+ close(r.capacityIndex,1.3546875);close(r.wageAfter,4813.125);close(r.annualImpact,-1067.375);close(r.afterResidual,-925.875);
+});
+test('household profiles keep national accounting unchanged',()=>{
+ for(const profile of Object.values(A.households)){
+  const r=A.simulate(profile),d=A.simulate();close(r.annualImpact,d.annualImpact);assert.ok(Number.isFinite(r.afterResidual));assert.ok(r.beforeIncome>=profile.existingCash);
+ }
+});
